@@ -1,0 +1,37 @@
+project:
+  name: rerankers-rag
+
+data:
+  source_dir: data/source
+  chunk_size: 800
+  chunk_overlap: 150
+
+vector_store:
+  url: ${QDRANT_URL}
+  api_key: ${QDRANT_API_KEY}
+  collection_name: rag_documents
+  distance: cosine
+
+embedding:
+  provider: ollama
+  model: nomic-embed-text
+
+reranker:
+  strategy: cross_encoder # options: cross_encoder, bi_encoder, llm
+  bi_encoder_model: sentence-transformers/all-mpnet-base-v2
+  cross_encoder_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  llm_model: gemma:3b
+  top_k: 5
+
+generation:
+  llm_model: gemma:3b
+  temperature: 0.1
+  max_tokens: 512
+
+tracking:
+  enable_mlflow: true
+  mlflow_experiment: rag-rerankers
+  mlflow_tracking_uri: ${MLFLOW_TRACKING_URI}
+  langsmith_project: rag-rerankers
+  enable_langsmith: true
+
